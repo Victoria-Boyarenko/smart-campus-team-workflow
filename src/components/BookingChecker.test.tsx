@@ -45,7 +45,7 @@ describe("BookingChecker — AC6 feedback messages", () => {
     check(DEFAULT_ROOM, "12:00", "14:30");
     expect(screen.getByText("Unavailable")).toBeTruthy();
     expect(
-      screen.getByText("Booking duration is 150 minutes. The maximum is 120 minutes.")
+      screen.getByText("Booking duration is 150 minutes. The maximum is 120 minutes. Please adjust the start or end time and try again.")
     ).toBeTruthy();
   });
 
