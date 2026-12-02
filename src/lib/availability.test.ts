@@ -64,7 +64,7 @@ describe("checkAvailability — AC2 maximum duration 120 minutes", () => {
   it("rejects a 121-minute booking", () => {
     const r = checkAvailability(600, 721, emptyRoom);
     expect(r.kind).toBe("unavailable");
-    expect(r.message).toBe("Booking duration is 121 minutes. The maximum is 120 minutes.");
+    expect(r.message).toBe("Booking duration is 121 minutes. The maximum is 120 minutes. Please adjust the start or end time and try again.");
   });
 
   it("accepts exactly 120 minutes", () => {

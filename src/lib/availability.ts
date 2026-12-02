@@ -56,7 +56,7 @@ export function checkAvailability(
   // AC2: max duration 120, exactly 120 allowed
   if (exceedsMaxDuration(start, end)) {
     return unavailable(
-      `Booking duration is ${end - start} minutes. The maximum is ${MAX_DURATION} minutes.`,
+      `Booking duration is ${end - start} minutes. The maximum is ${MAX_DURATION} minutes. Please adjust the start or end time and try again.`,
       "exceeds_max_duration"
     );
   }
