@@ -49,6 +49,14 @@ describe("BookingChecker — AC6 feedback messages", () => {
     ).toBeTruthy();
   });
 
+    it("rejects a 121-minute booking and shows actionable feedback", () => {
+    check(DEFAULT_ROOM, "10:00", "12:01");
+    expect(screen.getByText("Unavailable")).toBeTruthy();
+    expect(
+      screen.getByText("Booking duration is 121 minutes. The maximum is 120 minutes. Please adjust the start or end time and try again.")
+    ).toBeTruthy();
+  });
+
   it("shows the exact blocked-room message", () => {
     const blocked = ROOMS.find((r) => r.blocked)!;
     check(blocked, "11:00", "12:00");
